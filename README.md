@@ -1,2 +1,40 @@
-# linux-maintance-imti
-this repository is built with the intention to support the update process for various linux systems and ensure active maintance
+# Linux Maintenance Notes
+
+Short guides and maintenance scripts for keeping Linux systems updated.
+
+## What's inside
+
+- **[Arch Linux maintenance guide](./arch-maintance/update-guide.md)** — Package updates, cache cleanup, package listing, and troubleshooting.
+- **[Ubuntu / Linux Mint maintenance guide](./ubuntu-maintance/update-guide-ubuntu.md)** — Package cleanup, updates, and Flatpak maintenance.
+- **[Arch Linux maintenance script](./arch-maintance/maintenance.sh)** — Updates system packages, AUR packages, and Flatpaks.
+- **[Ubuntu / Linux Mint maintenance script](./ubuntu-maintance/maintenance.sh)** — Updates and cleans system packages and Flatpaks.
+
+## How to use
+
+1. Open the guide for your distribution.
+2. Review each command before running it.
+3. Run the commands in a terminal (some require `sudo`).
+
+### Run a maintenance script
+
+```bash
+chmod +x <path-to-maintenance.sh>
+./<path-to-maintenance.sh>
+```
+
+Replace `<path-to-maintenance.sh>` with either:
+
+- `arch-maintance/maintenance.sh`
+- `ubuntu-maintance/maintenance.sh`
+
+Both scripts ask for confirmation, request the `sudo` password once, and stop
+when an update command fails.
+
+## Notes
+
+- Commands that use `sudo` make system changes—review them first.
+- Flatpak commands are skipped when Flatpak is not installed.
+
+## Contributing
+
+Suggestions and improvements are welcome. If you spot an error or want to add a guide for another distro, feel free to open an issue or pull request.

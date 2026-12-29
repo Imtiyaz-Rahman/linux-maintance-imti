@@ -1,49 +1,77 @@
-# Managing Arch Linux (Guide)
-Hello, guide on maintaining your arch linux system. 
+# Arch Linux Maintenance Guide
 
-Objective/format:
-* Tell you the command
-* Explain the command
-* Provide a script
+## Update system packages
 
-I use `pacman` so all commands will be related to it
-
-## Update System/packages
-```
+```bash
 sudo pacman -Syu
 ```
 
-Require root privledges
-update all packages on the system. Use this command often or it could take time to update. The command synchronizes the repository databases _and_ updates the system's packages.
+Synchronizes the package databases and updates installed packages.
 
-PS: if you have [yay](https://linuxvox.com/blog/yay-linux/) then this command will also update your packages
+## Update AUR packages
 
-## Clear Cache packages (not in use)
+If you use an AUR helper, use one of these commands:
+
+```bash
+yay -Syu
+paru -Syu
 ```
+
+These update system packages and AUR packages. The maintenance script uses
+`yay` first, then `paru`, and falls back to `pacman` when neither is installed.
+
+## Clear unused package cache
+
+```bash
 sudo pacman -Sc
 ```
 
-This will help in support for clearing out your cache drives helping to clean up pacakges and repositories that are no longer in use by the system helping to keep your system maintained for active use
+Removes cached package files that are no longer installed.
 
-PS: if you have [yay](https://linuxvox.com/blog/yay-linux/) then run `yay -Sc` because it will also cleanyay packages that pacman won't know about
+If you use an AUR helper, also clean its cache when needed:
 
-## List all installed packages
+```bash
+yay -Sc
+paru -Sc
 ```
+
+## List explicitly installed packages
+
+```bash
 pacman -Qe
 ```
 
-This lists all your avaliable packages that exist
+Lists packages explicitly installed by the user.
 
+## Check failed system services
 
-## Troublshooting
-```
+```bash
 systemctl --failed
 ```
 
-This command it used to check if any [Systemd](https://wiki.archlinux.org/title/Systemd) services have failed ie. have any core systems failed.
+Lists failed system services.
 
-I recommend adding the `--user` flag to check for your package failures
-the command is:
-```
+To check failed services for the current user:
+
+```bash
 systemctl --failed --user
 ```
+
+## Update Flatpak applications
+
+```bash
+flatpak update -y
+```
+
+Updates all installed Flatpak applications. The maintenance script skips this
+step when Flatpak is not installed.
+
+## Maintenance script
+
+```bash
+chmod +x arch-maintance/maintenance.sh
+./arch-maintance/maintenance.sh
+```
+
+The script asks for confirmation, requests the `sudo` password once, updates
+system and AUR packages, and updates Flatpaks when available.

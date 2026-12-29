@@ -1,56 +1,62 @@
-# Linux Mint Package Management Guide
+# Ubuntu / Linux Mint Maintenance Guide
 
-## Update Your System
+## Update package information
 
-To ensure your system is up to date, run commands:
+```bash
+sudo apt update
+```
 
-1. **Update the package list:**
+Updates the list of available packages.
 
-    ```bash
-    sudo apt update
-    ```
+## Upgrade system packages
 
-    **What it does:** This command updates the list of available packages and their versions, but it does not install or upgrade any packages.
+```bash
+sudo apt full-upgrade -y
+```
 
-2. **Upgrade installed packages:**
+Installs available package updates and handles dependency changes.
 
-    ```bash
-    sudo apt upgrade
-    ```
+## Remove unused packages
 
-    **What it does:** This command installs newer versions of the packages you have. Note that this may remove some packages if a newer version is not compatible.
+```bash
+sudo apt autoremove --purge -y
+```
 
-3. **Full system upgrade (removes packages if necessary):**
+Removes unused packages and their configuration files.
 
-    ```bash
-    sudo apt dist-upgrade
-    ```
+## Clean the package cache
 
-    **What it does:** This command will remove some packages if newer versions are installed and will also install new dependencies.
+```bash
+sudo apt clean
+```
 
-4. **Clean up unused packages:**
+Removes downloaded package files from the local cache.
 
-    ```bash
-    sudo apt autoremove
-    ```
+## Update Flatpak applications
 
-    **What it does:** This command removes packages that were installed as dependencies for other packages but are no longer needed.
+```bash
+flatpak update -y
+```
 
-## Manage Flatpak Applications
+Updates all installed Flatpak applications. The maintenance script skips this
+step when Flatpak is not installed.
 
-Flatpak is a package manager for Linux that allows you to install applications in isolated environments.
+## Remove unused Flatpak runtimes
 
-1. **Update a Flatpak application:**
+```bash
+flatpak uninstall --unused -y
+```
 
-    ```bash
-    flatpak update <app_id>
-    ```
+Removes Flatpak runtimes that are no longer needed.
 
-    **What it does:** This command updates the specified Flatpak application to the latest version.
+## Maintenance script
 
-## Additional Tips
+```bash
+chmod +x ubuntu-maintance/maintenance.sh
+./ubuntu-maintance/maintenance.sh
+```
 
-- **Check for updates:** You can check for updates by running `sudo apt update && sudo apt upgrade`.
-- **Search for package information:** You can get detailed information about a package by running `apt-cache show <package_name>`.
-- **Search for installed packages:** You can list installed packages by running `dpkg -l | grep <package_name>`.
+The script asks for confirmation, requests the `sudo` password once, updates
+packages, removes unused packages, cleans the package cache, and updates
+Flatpaks when available.
 
