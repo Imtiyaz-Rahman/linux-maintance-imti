@@ -8,6 +8,7 @@ Short guides and maintenance scripts for keeping Linux systems updated.
 - **[Ubuntu / Linux Mint maintenance guide](./ubuntu-maintance/update-guide-ubuntu.md)** — Package cleanup, updates, and Flatpak maintenance.
 - **[Arch Linux maintenance script](./arch-maintance/maintenance.sh)** — Updates system packages, AUR packages, and Flatpaks.
 - **[Ubuntu / Linux Mint maintenance script](./ubuntu-maintance/maintenance.sh)** — Updates and cleans system packages and Flatpaks.
+- **[lazyupdate setup guide](./lazyupdate-guide.md)** — Installs a command for running the appropriate maintenance script from any directory.
 
 ## How to use
 
@@ -29,6 +30,24 @@ Replace `<path-to-maintenance.sh>` with either:
 
 Both scripts ask for confirmation, request the `sudo` password once, and stop
 when an update command fails.
+
+### Install the `lazyupdate` command
+
+To install a command that detects whether the system is Arch Linux or Linux
+Mint and runs the appropriate maintenance script:
+
+```bash
+./setup-lazyupdate.sh
+```
+
+The command is copied to `~/.local/bin/lazyupdate` and can then be run from any
+directory:
+
+```bash
+lazyupdate
+```
+
+See the [lazyupdate setup guide](./lazyupdate-guide.md) for details.
 
 ## Notes
 
